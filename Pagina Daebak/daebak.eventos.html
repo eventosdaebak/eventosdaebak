@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daebak Eventos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="header-bg">
+    <!-- Logo redondo -->
+    <div class="logo-container">
+      <img src="LOGO.png" alt="Logo Daebak" class="logo-header">
+    </div>
+
+    <!-- Nombre central con degradado -->
+    <div class="header-title">
+      Daebak Eventos
+    </div>
+
+    <!-- Menú al costado derecho -->
+    <nav class="menu-inline">
+      <button onclick="mostrar('inicio')">🏠 Inicio</button>
+      <button onclick="mostrar('entradas')">🎟️ Entradas</button>
+      <button onclick="mostrar('actividades')">🎉 Actividades</button>
+    </nav>
+  </div>
+</header>
+
+<section id="inicio">
+  <div class="inicio-contenedor" style="display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap;">
+    <div class="card">
+      <p>📅 Próxima edición: 8/11</p>
+      <p>📍 Lugar: Colegio Pompeya Primario, Alem 71</p>
+      <p>⏰ Horario: 14:00 - 20:00</p>
+    </div>
+  </div>
+
+  <div class="staff-section" style="position: relative; margin-top: 40px;">
+    <!-- Minimirko superior izquierda -->
+    <img src="MINIMIRKO.png" alt="Minimirko" class="minimirko">
+
+    <!-- Minimirko superior derecha -->
+    <img src="MINIMIRKO.png" alt="Minimirko" class="minimirko derecha">
+
+    <h2>Staff</h2>
+    <div class="staff-grid">
+      <!-- tarjetas staff -->
+      <div class="staff-card">
+        <img src="ARI.png" alt="Ari">
+        <h3>Ari</h3>
+        <p>Staff General, fandancer e integrante de It'z Me y Kiss X.</p>
+        <a href="https://www.instagram.com/aridimunno/" target="_blank">📷 Instagram</a>
+      </div>
+      <div class="staff-card">
+        <img src="LULA2.PNG" alt="Lula">
+        <h3>Lula</h3>
+        <p>Staff de Cosplay, diseñadora y cosplayer.</p>
+        <a href="https://www.instagram.com/lucille_withdiamonds/" target="_blank">📷 Instagram</a>
+      </div>
+      <div class="staff-card">
+        <img src="LULI.jpeg" alt="Luo">
+        <h3>Luo</h3>
+        <p>Staff de Cosplay, profesora de arte y cosplayer.</p>
+        <a href="https://www.instagram.com/luo_bakkasu/" target="_blank">📷 Instagram</a>
+      </div>
+      <div class="staff-card">
+        <img src="MICA.jpeg" alt="Mica">
+        <h3>Mica</h3>
+        <p>Staff General, diseñadora, cosplayer e integrante de It'z Me.</p>
+        <a href="https://www.instagram.com/micabarboza99/" target="_blank">📷 Instagram</a>
+      </div>
+      <div class="staff-card">
+        <img src="MIRKO.jpeg" alt="Mirko">
+        <h3>Mirko</h3>
+        <p>Staff Kpop, fandancer e integrante de It'z Me y Kiss X.</p>
+        <a href="https://www.instagram.com/mirk0te_/" target="_blank">📷 Instagram</a>
+      </div>
+      <div class="staff-card">
+        <img src="MILI.jpeg" alt="Millie">
+        <h3>Millie</h3>
+        <p>Staff Kpop, fandancer e integrante de It'z Me y Kiss X.</p>
+        <a href="https://www.instagram.com/milimanabella/" target="_blank">📷 Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="entradas">
+  <div class="ticket" id="entradaCard">
+    <h2>Entrada general</h2>
+    <p>Precio: $5000</p>
+    <button onclick="abrirFormulario()">🎫 Compra tu entrada</button>
+  </div>
+
+  <!-- Sección aclaraciones -->
+  <div class="ticket" id="aclaracionesCard">
+    <strong>📝 ACLARACIONES:</strong>
+    <ul>
+      <li>Todos deben pagar entrada, sean niños o adultos.</li>
+      <li>La entrada se retira en puntos de venta físicos y debe ser presentada el día del evento para permitir el ingreso el mismo.</li>
+    </ul>
+  </div>
+
+  <!-- Modal Formulario -->
+  <div class="modal" id="modalForm">
+    <div class="modal-content">
+      <h3>Formulario de Compra</h3>
+      <form id="formCompra" action="https://formspree.io/f/mqaybeol" method="POST">
+        <div class="input-group">
+          <span class="icon">👤</span>
+          <input type="text" name="Nombre" placeholder="Nombre" required>
+        </div>
+        <div class="input-group">
+          <span class="icon">👤</span>
+          <input type="text" name="Apellido" placeholder="Apellido" required>
+        </div>
+        <div class="input-group">
+          <span class="icon">🆔</span>
+          <input type="text" name="DNI" placeholder="DNI" required>
+        </div>
+        <div class="input-group">
+          <span class="icon">📧</span>
+          <input type="email" name="Email" placeholder="Correo electrónico" required>
+        </div>
+        <div class="input-group">
+          <span class="icon">📍</span>
+          <select name="Punto_de_Retiro" required>
+            <option value="">Elegir punto de retiro</option>
+            <option value="Colegio Pompeya Primario Martes a la mañana">Colegio Pompeya Primario Martes a la mañana</option>
+            <option value="Colegio Pompeya Primario Miércoles a la tarde">Colegio Pompeya Primario Miércoles a la tarde</option>
+            <option value="Kiosco lo de Juanchi">Kiosco lo de Juanchi</option>
+          </select>
+        </div>
+        <p class="aclaracion">IMPORTANTE: Una vez realizada la transferencia al alias <b>arianatorres99</b> debe enviarse el comprobante al instagram <b>@daebak.sn</b> para poder confirmar su compra.</p>
+        <button type="submit">Enviar</button>
+        <p class="success-message" id="successMessage">¡Formulario enviado con éxito!</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="actividades">
+  <!-- SECCIONES DE ACTIVIDADES -->
+
+  <!-- Fandancers -->
+  <div id="fandancers" class="actividad-seccion" style="margin-top:50px; text-align:center;">
+    <h3 class="actividad-titulo" style="font-size:2.5em; margin-bottom:30px;">Fandancers</h3>
+    <div class="actividad-bloque" style="display:flex; justify-content:center; flex-wrap:wrap; gap:20px; margin-top:20px;">
+
+      <!-- Solistas -->
+      <div class="actividad-card" style="background:#fff0f2; padding:25px; border-radius:20px; width:240px; text-align:left;">
+        <h4 style="font-size:1.5em; margin-bottom:15px;">Solistas</h4>
+        <p>En esta edición contaremos con la presencia y show de los siguientes fandancers:</p>
+        <ul style="list-style:none; padding-left:0; margin-top:10px; font-size:1.1em; line-height:1.6em;">
+          <li>❤️ <a href="https://www.instagram.com/saturday_on_saturn/" target="_blank" style="color:#c0392b; text-decoration:none;">Saturday</a></li>
+          <li>❤️ <a href="https://www.instagram.com/serebermudez/" target="_blank" style="color:#c0392b; text-decoration:none;">Cheny</a></li>
+          <li>❤️ <a href="https://www.instagram.com/avrilbaila/" target="_blank" style="color:#c0392b; text-decoration:none;">Murakami</a></li>
+          <li>❤️ <a href="https://www.instagram.com/cankuk_xx/" target="_blank" style="color:#c0392b; text-decoration:none;">Cankuk</a></li>
+          <li>❤️ <a href="https://www.instagram.com/_luurotela/" target="_blank" style="color:#c0392b; text-decoration:none;">Luu</a></li>
+          <li>❤️ <a href="https://www.instagram.com/milynyny/" target="_blank" style="color:#c0392b; text-decoration:none;">Mily</a></li>
+          <li>❤️ <a href="https://www.instagram.com/urixgar5/" target="_blank" style="color:#c0392b; text-decoration:none;">Uri</a></li>
+          <li>❤️ <a href="https://www.instagram.com/oli.colpo/" target="_blank" style="color:#c0392b; text-decoration:none;">Oli</a></li>
+          <li>❤️ <a href="https://www.instagram.com/s4turn.grl/" target="_blank" style="color:#c0392b; text-decoration:none;">Saturn</a></li>
+          <li>❤️ <a href="https://www.instagram.com/agusita._fk/" target="_blank" style="color:#c0392b; text-decoration:none;">Agus</a></li>
+          <li>❤️ <a href="https://www.instagram.com/ilovee.milu/" target="_blank" style="color:#c0392b; text-decoration:none;">Sunsun</a></li>
+          
+        </ul>
+      </div>
+
+      <!-- Grupales -->
+      <div class="actividad-card" style="background:#fff0f2; padding:25px; border-radius:20px; width:240px; text-align:left;">
+        <h4 style="font-size:1.5em; margin-bottom:15px;">Grupales</h4>
+        <p>Presentaciones de los siguientes grupos de KPOP:</p>
+        <ul style="list-style:none; padding-left:0; margin-top:10px; font-size:1.1em; line-height:1.6em;">
+          <li>❤️ <a href="https://www.instagram.com/kizzy__dc/" target="_blank" style="color:#c0392b; text-decoration:none;">Kizzy</a></li>
+          <li>❤️ <a href="https://www.instagram.com/nymphae_dc/" target="_blank" style="color:#c0392b; text-decoration:none;">Nymphae</a></li>
+          <li>❤️ <a href="https://www.instagram.com/3end.s/" target="_blank" style="color:#c0392b; text-decoration:none;">3'Ends</a></li>
+          <li>❤️ <a href="https://www.instagram.com/blossomm.dc/" target="_blank" style="color:#c0392b; text-decoration:none;">Blossom</a></li>
+          <li>❤️ <a href="https://www.instagram.com/stargirlss_dc/" target="_blank" style="color:#c0392b; text-decoration:none;">Stargirls</a></li>
+          <li>❤️ <a href="https://www.instagram.com/beatmates.dc/" target="_blank" style="color:#c0392b; text-decoration:none;">Beatmate</a></li>
+          <li>❤️ <a href="https://www.instagram.com/kisses__dc/" target="_blank" style="color:#c0392b; text-decoration:none;">Kisses</a></li>
+          <li>❤️ <a style="color:#c0392b; text-decoration:none;">MAD</a></li>
+          <li>❤️ <a href="https://www.instagram.com/stardusttofficial_/" target="_blank" style="color:#c0392b; text-decoration:none;">Star Dust</a></li>
+          <li>❤️ <a style="color:#c0392b; text-decoration:none;">Killa</a></li>
+          <li>❤️ <a href="https://www.instagram.com/wintersolstice_crew/" target="_blank" style="color:#c0392b; text-decoration:none;">Winter Solstice</a></li>
+        </ul>
+      </div>
+
+        </div>
+
+        <!-- Invitados especiales -->
+<div id="invitados" class="actividad-seccion" style="margin-top:50px; text-align:center;">
+  <h3 class="actividad-titulo">Invitados especiales</h3>
+  <div class="actividad-bloque" style="display:flex; flex-direction:column; align-items:center; gap:30px; margin-top:30px;">
+    
+    <!-- Importar tipografías -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+
+<!-- Tarjeta 1: It'z Me -->
+<div class="tarjeta-invitado" style="background:#fff; border-radius:15px; box-shadow:0 4px 8px rgba(0,0,0,0.1); width:300px; padding:20px; text-align:center; margin:0 auto;">
+  <h4 style="color:#e91e63; margin-bottom:15px; font-family:'Sawarabi Mincho', serif; font-size:28px;">It'z Me</h4>
+  <img src="ruta-de-la-foto-itzme.jpg" alt="It'z Me" style="width:100%; border-radius:10px; margin-bottom:15px;">
+  <p style="font-size:16px; color:#333; font-family:'Noto Serif JP', serif; margin-bottom:15px;">
+    Grupo dance cover que debutó en 2021 con 4 miembros, en la actualidad cuentan con 8 miembros oficiales, entre ellos la mayoría ha aportado en la creación de este evento.
+  </p>
+  <a href="https://instagram.com/itz_me.dc" target="_blank" 
+     style="display:inline-block; margin-top:10px; padding:10px 15px; background:#e91e63; color:#fff; border-radius:8px; font-weight:bold; text-decoration:none; font-family:'Noto Serif JP', serif;">
+     Instagram
+  </a>
+</div>
+
+<!-- Tarjeta 2: Mineki Academy -->
+<div class="tarjeta-invitado" style="background:#fff; border-radius:15px; box-shadow:0 4px 8px rgba(0,0,0,0.1); width:300px; padding:20px; text-align:center; margin:0 auto;">
+  <h4 style="color:#9c27b0; margin-bottom:15px; font-family:'Sawarabi Mincho', serif; font-size:26px;">Mineki Academy: Venom y Evermoon</h4>
+  <div style="display:flex; gap:10px; justify-content:center; margin-bottom:15px;">
+    <img src="ruta-foto-venom.jpg" alt="Venom" style="width:48%; border-radius:10px;">
+    <img src="ruta-foto-evermoon.jpg" alt="Evermoon" style="width:48%; border-radius:10px;">
+  </div>
+  <p style="font-size:16px; color:#333; font-family:'Noto Serif JP', serif; margin-bottom:15px;">
+    Reconocida academia nicoleña representada por sus dos grupos competitivos: VENOM y EVERMOON.
+  </p>
+  <a href="https://instagram.com/mineki.academy" target="_blank" 
+     style="display:inline-block; margin-top:10px; padding:10px 15px; background:#9c27b0; color:#fff; border-radius:8px; font-weight:bold; text-decoration:none; font-family:'Noto Serif JP', serif;">
+     Instagram
+  </a>
+</div>
+
+ <!-- Importar tipografías -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+
+<!-- Tarjeta 3: Aurora -->
+<div class="tarjeta-invitado" style="background:#fff; border-radius:15px; box-shadow:0 4px 8px rgba(0,0,0,0.1); width:300px; padding:20px; text-align:center; margin:0 auto;">
+  <h4 style="color:#2196f3; margin-bottom:15px; font-family:'Sawarabi Mincho', serif; font-size:28px;">Aurora</h4>
+  <img src="AURORA.JPEG" alt="Aurora" style="width:100%; border-radius:10px; margin-bottom:15px;">
+  <p style="font-size:16px; color:#333; font-family:'Noto Serif JP', serif; margin-bottom:15px;">
+    Desde Rosario, con amplia trayectoria y experiencia.
+  </p>
+  <a href="https://www.instagram.com/_aurora.fd/" target="_blank" 
+     style="display:inline-block; margin-top:10px; padding:10px 15px; background:#2196f3; color:#fff; border-radius:8px; font-weight:bold; text-decoration:none; font-family:'Noto Serif JP', serif;">
+     Instagram
+  </a>
+</div>
+
+
+  </div>
+</div>
+
+<!-- Importar tipografías -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+
+<!-- Desfile de Cosplay -->
+<div id="desfile" class="actividad-seccion" style="margin-top:50px; text-align:center;">
+  <h3 class="actividad-titulo" style="font-family:'Sawarabi Mincho', serif; font-size:28px; margin-bottom:15px;">Desfile de Cosplay</h3>
+  <div class="actividad-bloque">
+    <p style="font-family:'Noto Serif JP', serif; font-size:16px; color:#333;">Para anotarte haz click aquí: </p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5ZGzLj61Jz6o-1yWqss-eV2z9tudqRhVQX0jjPA5GGSYZBQ/viewform?usp=header" 
+       target="_blank" 
+       style="display:inline-block; padding:12px 25px; margin-top:10px; background:#e91e63; color:#fff; border-radius:8px; font-weight:bold; text-decoration:none; transition:0.3s; font-family:'Noto Serif JP', serif;">
+       Inscripción
+    </a>
+  </div>
+</div>
+
+<!-- Taller de Dibujo -->
+<div id="taller-dibujo" class="actividad-seccion" style="margin-top:50px; text-align:center;">
+  <h3 class="actividad-titulo" style="font-family:'Sawarabi Mincho', serif; font-size:28px; margin-bottom:15px;">Taller de Dibujo</h3>
+  <div class="actividad-bloque">
+    <p style="font-family:'Noto Serif JP', serif; font-size:16px; color:#333;">
+      Vení a aprender técnicas de dibujo para mejorar tu arte, de la mano de Luana Bacoñsky, profesora de Arte, quien nos brindará un taller orientado en la temática chibby.
+    </p>
+    <a href="https://wa.me/543364180415" target="_blank" 
+       style="display:inline-block; padding:12px 25px; margin-top:10px; background:#25D366; color:#fff; border-radius:8px; font-weight:bold; text-decoration:none; font-family:'Noto Serif JP', serif;">
+       Inscribirme por WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- Concurso de Dibujo -->
+<div id="concurso-dibujo" class="actividad-seccion" style="margin-top:50px; text-align:center;">
+  <h3 class="actividad-titulo" style="font-family:'Sawarabi Mincho', serif; font-size:28px; margin-bottom:15px;">Concurso de Dibujo</h3>
+  <div class="actividad-bloque">
+    <p style="font-family:'Noto Serif JP', serif; font-size:16px; color:#333;">Para anotarte haz click aquí:</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5ZGzLj61Jz6o-1yWqss-eV2z9tudqRhVQX0jjPA5GGSYZBQ/viewform?usp=header" 
+       target="_blank" 
+       style="display:inline-block; padding:12px 25px; margin-top:10px; background:#e91e63; color:#fff; border-radius:8px; font-weight:bold; text-decoration:none; transition:0.3s; font-family:'Noto Serif JP', serif;">
+       Inscripción 
+    </a>
+  </div>
+</div>
+
+<!-- Workshop de KPOP -->
+<div id="workshop-kpop" class="actividad-seccion" style="margin-top:50px; text-align:center;">
+  <h3 class="actividad-titulo" style="font-family:'Sawarabi Mincho', serif; font-size:28px; margin-bottom:15px;">Workshop de KPOP</h3>
+  <div class="actividad-bloque">
+    <p style="font-family:'Noto Serif JP', serif; font-size:16px; color:#333;">
+      Te invitamos a disfrutar de un WORKSHOP de Kpop de la mano de Julieta Machuca, profesora de baile en la academia Violeta Dance e integrante de Trouble Girls, un grupo dance cover icónico de nuestra ciudad.
+    </p>
+    <a href="https://wa.me/543364180415" target="_blank" 
+       style="display:inline-block; padding:12px 25px; margin-top:10px; background:#25D366; color:#fff; border-radius:8px; font-weight:bold; text-decoration:none; font-family:'Noto Serif JP', serif;">
+       Inscribirme por WhatsApp
+    </a>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© Daebak Eventos - Todos los derechos reservados</p>
+</footer>
+
+<script>
+function mostrar(id){
+  document.querySelectorAll("section").forEach(s => s.style.display="none");
+  const sec = document.getElementById(id);
+  sec.style.display = "block";
+
+  // Animación tarjeta entradas
+  if(id === 'entradas') {
+    const card = document.getElementById('entradaCard');
+    const aclaraciones = document.getElementById('aclaracionesCard');
+    card.classList.remove('show');
+    aclaraciones.classList.remove('show');
+    setTimeout(()=>{
+      card.classList.add('show');
+      aclaraciones.classList.add('show');
+    }, 50);
+  }
+}
+
+/* Modal Entradas */
+function abrirFormulario() {
+  document.getElementById("modalForm").style.display = "flex";
+}
+
+/* Formspree con mensaje éxito y redirigir al inicio */
+const form = document.getElementById('formCompra');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = new FormData(form);
+  fetch(form.action, {
+    method: 'POST',
+    body: data,
+    headers: { 'Accept': 'application/json' }
+  }).then(response => {
+    if(response.ok){
+      document.getElementById("successMessage").style.display = "block";
+      setTimeout(()=>{
+        document.getElementById("modalForm").style.display = "none";
+        document.getElementById("successMessage").style.display = "none";
+        mostrar('inicio');
+        form.reset();
+      }, 2000);
+    } else {
+      alert("Hubo un error al enviar el formulario. Intenta nuevamente.");
+    }
+  }).catch(error => {
+    alert("Hubo un error al enviar el formulario. Intenta nuevamente.");
+  });
+});
+
+/* Cerrar modal al hacer click fuera del contenido */
+window.onclick = function(event) {
+  const modal = document.getElementById("modalForm");
+  if(event.target == modal) modal.style.display = "none";
+}
+</script>
+</body>
+</html>
